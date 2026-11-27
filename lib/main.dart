@@ -18,7 +18,8 @@ void main() async {
   // await Get.putAsync(() => UserDefaults().init());
   await Get.putAsync(() => AppOptions().init(""));
 
-  runApp(MyApp());
+  // runApp(MyApp());
+  runApp(GetApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -26,7 +27,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       locale: Locale('en'),
@@ -43,6 +44,14 @@ class MyApp extends StatelessWidget {
       home: RootPage(),
     );
     // return MaterialApp.router(routerConfig: router);
+  }
+}
+
+class GetApp extends StatelessWidget {
+  const GetApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return GetMaterialApp(home: RootPage());
   }
 }
 
